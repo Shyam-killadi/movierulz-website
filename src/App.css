@@ -1,35 +1,46 @@
+/* ---------------- GLOBAL STYLES ---------------- */
+
 body {
   background: #212121;
   color: #e2e2e2;
   font-family: 'Segoe UI', Arial, sans-serif;
 }
+
 .container {
   max-width: 1200px;
   margin: auto;
   padding: 0 16px;
 }
+
+/* ---------------- HEADER ---------------- */
+
 header {
   padding: 24px 20px;
   background: #232323;
   text-align: left;
 }
+
 .site-title {
   font-size: 2.5rem;
   color: #FFD700;
   font-weight: bold;
 }
+
 .site-desc {
   font-size: 1rem;
   margin-bottom: 20px;
   color: #bbb;
 }
+
+/* ---------------- SEARCH BAR ---------------- */
+
 .search-bar input {
-  
   padding: 6px;
   border: none;
   border-radius: 3px;
   width: 250px;
 }
+
 .search-bar button {
   padding: 7px 16px;
   margin-left: 6px;
@@ -40,6 +51,9 @@ header {
   cursor: pointer;
   border-radius: 3px;
 }
+
+/* ---------------- NAVIGATION ---------------- */
+
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -49,6 +63,7 @@ nav {
   margin-bottom: 12px;
   border-radius: 5px;
 }
+
 nav button {
   background: transparent;
   border: none;
@@ -58,11 +73,21 @@ nav button {
   padding: 7px 12px;
   transition: color 0.2s ease;
 }
+
 nav button:hover {
   color: #fff;
   background: #444;
   border-radius: 4px;
 }
+
+nav button.active {
+  background-color: #ffd700cc;
+  color: #212121;
+  border-radius: 4px;
+}
+
+/* ---------------- ANNOUNCEMENT ---------------- */
+
 .announcement {
   background: #232323;
   color: orange;
@@ -72,19 +97,25 @@ nav button:hover {
   border-radius: 4px;
   text-align: center;
 }
+
+/* ---------------- MAIN CONTENT ---------------- */
+
 main {
   display: flex;
   gap: 28px;
   margin-top: 22px;
 }
+
 .featured {
   flex: 3;
 }
+
 .grid {
   display: flex;
   flex-wrap: wrap;
   gap: 22px;
 }
+
 .card {
   background: #181818;
   padding: 10px;
@@ -94,9 +125,11 @@ main {
   text-align: center;
   transition: transform 0.3s ease;
 }
+
 .card:hover {
   transform: translateY(-6px);
 }
+
 .card img {
   width: 128px;
   height: 180px;
@@ -104,15 +137,20 @@ main {
   object-fit: cover;
   margin-bottom: 8px;
 }
+
 .card-title {
   font-size: 1.07rem;
   color: #FFD700;
   font-weight: bold;
 }
+
 .card-subtitle {
   font-size: 0.93rem;
   color: #c2c2c2;
 }
+
+/* ---------------- RECENT MOVIES ---------------- */
+
 .recent-movies {
   flex: 1;
   background: #232323;
@@ -120,16 +158,19 @@ main {
   border-radius: 7px;
   height: fit-content;
 }
+
 .recent-movies h2 {
   color: #FFD700;
   margin-top: 0;
   margin-bottom: 14px;
 }
+
 .recent-movies ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
+
 .recent-movies li {
   margin-bottom: 12px;
   font-size: 1.03rem;
@@ -137,13 +178,92 @@ main {
   cursor: pointer;
   transition: color 0.2s ease;
 }
+
 .recent-movies li:hover {
   color: #FFD700;
   text-decoration: underline;
 }
-nav button.active {
-  background-color: #ffd700cc;
-  color: #212121;
-  border-radius: 4px;
+
+/* ------------------ RESPONSIVE DESIGN ------------------ */
+
+/* Tablets & small screens */
+@media (max-width: 900px) {
+  .card {
+    width: 150px;
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+  }
 }
 
+/* Mobile screens */
+@media (max-width: 768px) {
+  header {
+    text-align: center;
+  }
+
+  .site-title {
+    font-size: 2rem;
+  }
+
+  .site-desc {
+    font-size: 0.9rem;
+  }
+
+  .search-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .search-bar input,
+  .search-bar button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  main {
+    flex-direction: column;
+  }
+
+  .grid {
+    justify-content: center;
+  }
+
+  .card {
+    width: 45%;
+  }
+
+  .recent-movies {
+    width: 100%;
+    margin-top: 24px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 480px) {
+  .card {
+    width: 100%;
+  }
+
+  .site-title {
+    font-size: 1.5rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .card-subtitle {
+    font-size: 0.85rem;
+  }
+}
